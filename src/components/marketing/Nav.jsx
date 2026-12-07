@@ -5,6 +5,7 @@ import { Logo } from "../brand/Logo";
 const L = [
   ["/#how", "How it works"],
   ["/#features", "Features"],
+  ["/#whatsapp", "WhatsApp"],
   ["/#pricing", "Pricing"],
   ["/about", "About"],
   ["/#faq", "FAQ"],
