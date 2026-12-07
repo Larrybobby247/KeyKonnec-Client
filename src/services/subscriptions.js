@@ -1,7 +1,7 @@
 import {api} from './api';
 export const plans=()=>api.get('/plans');
 export const current=()=>api.get('/subscriptions/current');
-export const checkout=plan=>api.post('/subscriptions/checkout',{plan});
+export const checkout=(plan,period)=>api.post('/subscriptions/checkout',{plan,period});
 export const trial=plan=>api.post('/subscriptions/trial',{plan});
 export const cancel=()=>api.post('/subscriptions/cancel');
 export const resume=()=>api.post('/subscriptions/resume');
