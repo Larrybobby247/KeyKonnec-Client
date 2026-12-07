@@ -6,6 +6,7 @@ function PlanNote({plan}){const [all]=useGet('/plans',null,{stale:300000,shared:
 // Defined outside the page component on purpose: a component created inside another component is a new type on every render, which remounts the inputs and drops focus after each keystroke.
 const L=({t,children})=><label className="text-sm font-semibold block">{t}<div className="mt-1 font-normal">{children}</div></label>;
 export default function Auth({mode='login'}){const [f,setF]=useState({}),[m,setM]=useState(''),[needs,setNeeds]=useState(false),[ok,setOk]=useState(false),[busy,setBusy]=useState(false),nav=useNavigate(),[sp]=useSearchParams(),plan=sp.get('plan'),set=k=>e=>setF({...f,[k]:e.target.value});
+ useEffect(()=>{const b=sp.get('billing');try{if(mode==='register'&&(b==='yearly'||b==='monthly'))localStorage.setItem('kk-billing',b)}catch{}},[]);
  useEffect(()=>{if(mode==='verify')api.post('/auth/verify',{token:sp.get('token')}).then(()=>{setOk(true);setM('Email verified. You can log in now.')}).catch(x=>setM(err(x)))},[]);
  const go=async e=>{e.preventDefault();setM('');setNeeds(false);setBusy(true);try{
   if(mode==='forgot'){await api.post('/auth/forgot',f);setOk(true);setM('If that email has an account, a reset link is on its way.')}
