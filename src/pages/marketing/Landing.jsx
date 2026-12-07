@@ -22,6 +22,9 @@ const HowItWorks = lazy(() => import("../../components/marketing/HowItWorks")),
   ),
   PlanCards = lazy(() => import("../../components/marketing/PlanCards")),
   Faq = lazy(() => import("../../components/marketing/Faq")),
+  WhatsAppShowcase = lazy(
+    () => import("../../components/marketing/WhatsAppShowcase"),
+  ),
   ContactSection = lazy(
     () => import("../../components/marketing/ContactSection"),
   );
@@ -170,6 +173,9 @@ export default function Landing() {
       <Later>
         <Features />
       </Later>
+      <Later h={560}>
+        <WhatsAppShowcase />
+      </Later>
       <Later>
         <DashboardMock />
       </Later>
@@ -212,7 +218,7 @@ export default function Landing() {
         </div>
       </section>
       <Later>
-        <Faq />
+        <Faq preview />
       </Later>
       <section className="px-5 pb-6">
         <div className="max-w-5xl mx-auto rounded-3xl bg-primary text-white p-8 md:p-12 text-center relative overflow-hidden">

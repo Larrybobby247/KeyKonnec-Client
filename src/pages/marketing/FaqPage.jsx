@@ -1,0 +1,2 @@
+import {Link} from 'react-router-dom';import {ArrowLeft} from 'lucide-react';import Faq from '../../components/marketing/Faq';
+export default function FaqPage(){return <><div className="max-w-4xl mx-auto px-5 pt-28 -mb-24 relative z-10"><Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline"><ArrowLeft size={16}/>Back to home</Link></div><Faq id="faq-all"/></>}
