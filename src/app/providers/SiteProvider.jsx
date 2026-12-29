@@ -7,4 +7,4 @@ export function SiteProvider({slug,base,children}){const [sp]=useSearchParams(),
  const all=(data&&data.types)||[],branches=(data&&data.branches)||[],multi=branches.length>1&&!preview&&!embed,branch=multi&&branches.some(b=>b._id===picked)?picked:'',
   setBranch=id=>{try{id?sessionStorage.setItem(bkey,id):sessionStorage.removeItem(bkey)}catch{}setPicked(id)},types=multi&&branch?all.filter(t=>String(t.branch)===branch):all,
   h=data&&data.hotel,c=(data&&data.site)||{},contact={phone:c.contact?.phone||h?.phone,email:c.contact?.email,address:c.contact?.address||h?.address,whatsapp:c.contact?.whatsapp||h?.phone,hours:c.contact?.hours};
- return <Ctx.Provider value={{retry:()=>setTries(x=>x+1),slug,base,data,error,preview,embed,to,hotel:h,site:c,contact,types,allTypes:all,branches:multi?branches:[],branch,setBranch,needsBranch:multi&&!branch}}>{children}</Ctx.Provider>}
+ return <Ctx.Provider value={{retry:()=>setTries(x=>x+1),slug,base,data,error,preview,embed,to,hotel:h,site:c,contact,social:c.social||{},types,allTypes:all,branches:multi?branches:[],branch,setBranch,needsBranch:multi&&!branch}}>{children}</Ctx.Provider>}
