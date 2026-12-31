@@ -6,4 +6,4 @@ export default function DemoSite(){
  useEffect(()=>{let on=true;session(token).then(r=>{if(on)setInfo(r.data)}).catch(e=>{if(on)setBad((e.response&&e.response.data&&e.response.data.error)||'not_found')});return()=>{on=false}},[token]);
  if(bad)return <DemoNotice kind={bad}/>;
  if(!info)return <AppLoader label="Loading demo website"/>;
- return <Suspense fallback={<AppLoader/>}><Routes><Route path="/" element={<CustomerLayout demoToken={token} base={`/demo/${token}/book`}/>}>{customerRoutes()}</Route><Route path="*" element={<Navigate to={`/demo/${token}/book`} replace/>}/></Routes></Suspense>
+ return <Suspense fallback={<AppLoader/>}><Routes><Route path="/" element={<CustomerLayout demoToken={token} base={`/demo/${token}/book`}/>}>{customerRoutes()}</Route><Route path="*" element={<Navigate to={`/demo/${token}/book`} replace/>}/></Routes></Suspense>}
