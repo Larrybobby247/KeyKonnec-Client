@@ -4,7 +4,7 @@ export function DemoNotice({kind}){
  const [p,setP]=useState(null);
  useEffect(()=>{publicApi.get('/public/platform').then(r=>setP(r.data)).catch(()=>{})},[]);
  const c={demo_expired:{Icon:Hourglass,title:'This demo has expired',text:'This demo has expired. Please contact the KeyKonnec team to request continued access.'},demo_disabled:{Icon:ShieldAlert,title:'This demo is not available',text:'This demo has been switched off for now. Please contact the KeyKonnec team if you need access.'},not_found:{Icon:SearchX,title:'This demo link is not valid',text:'Check the link, or ask the KeyKonnec team to send it again.'}}[kind]||{Icon:SearchX,title:'This demo link is not valid',text:'Check the link, or ask the KeyKonnec team to send it again.'};
- const wa=p&&p.whatsapp?(()=>{let d=String(p.whatsapp).replace(/\D/g,'');if(d.startsWith('0'))d='234'+d.slice(1);return 'https://wa.me/'+d+'?text='+encodeURIComponent('Hello KeyKonnec, I would like continued access to a demo.')})():'';
+ const wa=p&&p.whatsapp?(()=>{let d=String(p.whatsapp).replace(/\D/g,'');if(d.startsWith('2340'))d='234'+d.slice(4);else if(d.startsWith('0'))d='234'+d.slice(1);return 'https://wa.me/'+d+'?text='+encodeURIComponent('Hello KeyKonnec, I would like continued access to a demo.')})():'';
  return <main className="min-h-screen grid place-items-center bg-mist p-4 sm:p-6"><div className="card p-6 sm:p-8 max-w-lg w-full text-center pop">
   <span className="mx-auto grid place-items-center h-14 w-14 rounded-2xl bg-primary text-accent"><c.Icon size={28}/></span>
   <p className="mt-4 text-[11px] font-bold uppercase tracking-[.18em] text-accent">KeyKonnec Demo</p>
