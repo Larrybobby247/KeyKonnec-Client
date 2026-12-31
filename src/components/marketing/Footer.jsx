@@ -24,7 +24,13 @@ export default function Footer() {
 
   const wa =
     p?.whatsapp &&
-    "https://wa.me/" + p.whatsapp.replace(/\D/g, "");
+    "https://wa.me/" +
+    (() => {
+      let d = String(p.whatsapp).replace(/\D/g, "");
+      if (d.startsWith("2340")) d = "234" + d.slice(4);
+      else if (d.startsWith("0")) d = "234" + d.slice(1);
+      return d;
+    })();
 
   const C = ({ title, children }) => (
     <div>
