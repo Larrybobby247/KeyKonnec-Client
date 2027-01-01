@@ -74,6 +74,10 @@ export default function Footer() {
             apartments in Nigeria.
           </p>
 
+          <p className="mt-3 text-sm text-white/80">
+            keykonnec is a product of LARRY WEB SOLUTIONS Ltd.
+          </p>
+
           {/* Social Media Icons */}
           <div className="flex gap-3 mt-5">
             {[
@@ -177,7 +181,8 @@ export default function Footer() {
       {/* Copyright */}
       <div className="border-t border-white/10 py-5 px-5 text-xs text-white/50 flex flex-wrap gap-2 justify-between max-w-6xl mx-auto">
         <span>
-          © {new Date().getFullYear()} keykonnec. All rights reserved.
+          © {new Date().getFullYear()} LARRY WEB SOLUTIONS Ltd. keykonnec is
+          a product of LARRY WEB SOLUTIONS Ltd. All rights reserved.
         </span>
 
         <span>
